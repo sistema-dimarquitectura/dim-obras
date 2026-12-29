@@ -57,7 +57,7 @@ visitas:'motivo tipo:Reunión|Visita_de_obra|Otro cliente@clientes proyecto@proy
 documentos:'proyecto@proyectos titulo categoria enlace estado:Borrador|Aprobado notas:area',
 pagosmo:'proyecto@proyectos fecha:date rubro:M contratista@contratistas importe:number',
 contratistas:'pila apellido apodo categoria:C contacto telefono correo condiciones:area notas:area',
-equipo:'nombre puesto rol:Presidente|Gerente|Proyecto|Dirección_técnica|Marketing usuario correo telefono nacimiento:date vencimiento:date'};
+equipo:'nombre puesto rol:Presidente|Gerente|Proyecto|Dirección_técnica|Marketing usuario codigo correo telefono nacimiento:date vencimiento:date'};
 const LAB={semi:'semicubierta m²',obraCub:'superficie cubierta de obra (m²)',cubierta:'Superficie cubierta de referencia para presupuesto (m²)',precio:'precio por m² cubierto',unitario:'costo unitario',telefono:'teléfono',categoria:'categoría',item:'ítem',titulo:'título'};
 const defs=k=>F[k].split(' ').map(s=>{const[ , n,sep,t]=s.match(/^(\w+)(?:([:@])(.+))?$/);return{n,ref:sep=='@'?t:null,t:sep==':'?t:'text'}});
 Object.assign(LAB,{aviso:'avisarme',medio:'medio (efectivo o banco)',inmueble:'tipo de inmueble',supP:'superficie proyectada m²',supF:'superficie final m² (vacío = igual)',honorarios:'honorarios de proyecto',honorariosDT:'honorarios dirección técnica',descuento:'descuento %',jubilacion:'aportes Caja de Jubilación',colegio:'aportes Colegio de Arquitectos',muni:'presupuesto municipal',fechaP:'fecha del presupuesto',terminado:'proyecto terminado',pctGer:'% de rentabilidad gerencial (sobre el margen de la obra)'});
@@ -65,7 +65,7 @@ const PF='fechaP:date ubicacion manzana lote profesional observaciones:area inte
 const label=n=>{const s=LAB[n]||n;return s[0].toUpperCase()+s.slice(1)};
 Object.assign(LAB,{ubicacion:'dirección',observaciones:'observaciones (salen en el PDF)',capc:'valor referencial m² CAPC',internas:'observaciones internas (no salen en el PDF)',puesto:'puesto o función'});
 Object.assign(LAB,{venta:'precio al cliente (solo extras)',inicio:'inicio',semanas:'semanas de duración',semana:'desde la semana (5, 9, 13…)',porcentaje:'IPC del último mes publicado %'});
-LAB.semi_item='m² semicubiertos';LAB.pct='% que se paga la semicubierta';LAB.pila='Nombre';LAB.usuario='Usuario del sistema (para entrar a la app)';LAB.unidades='Unidades de vivienda';LAB.apellido='Apellido';LAB.empresa='empresa a la que representa (a la que se factura)';LAB.cuit='CUIT de la empresa';LAB.documento='DNI';LAB.estado='estado';LAB.nacimiento='fecha de nacimiento';LAB.vencimiento='vencimiento de contrato';
+LAB.semi_item='m² semicubiertos';LAB.pct='% que se paga la semicubierta';LAB.pila='Nombre';LAB.usuario='Usuario del sistema (para entrar a la app)';LAB.codigo='Código de usuario';LAB.unidades='Unidades de vivienda';LAB.apellido='Apellido';LAB.empresa='empresa a la que representa (a la que se factura)';LAB.cuit='CUIT de la empresa';LAB.documento='DNI';LAB.estado='estado';LAB.nacimiento='fecha de nacimiento';LAB.vencimiento='vencimiento de contrato';
 const money=n=>['venta','importe','unitario','precio'].includes(n);
 function show(d,v){if(d.ref)return esc(nom(d.ref,v));return money(d.n)?$$(+v||0):esc(String(v??'').replace('_',' '))}
 // precios con punto de miles y coma decimal
