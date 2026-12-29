@@ -51,8 +51,7 @@
       <label for="em">Mail</label><input id="em" type="email" autocomplete="username" required>
       <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
       <button id="bt">Entrar</button>
-      <button type="button" class="link" id="olv">Olvidé mi contraseña</button>
-      <div class="err" id="er">${msg || ''}</div></form>`;
+      <div class="err" id="er">${msg || ''}</div><p style="margin:14px 0 0;font-size:13px">Si olvidaste tu contraseña, pedísela al presidente.</p></form>`;
     const er = document.getElementById('er');
     document.getElementById('fl').onsubmit = async ev => {
       ev.preventDefault(); const b = document.getElementById('bt'); b.disabled = true; er.textContent = '';
@@ -61,13 +60,6 @@
       b.disabled = false;
       if (error) { er.textContent = /invalid/i.test(error.message) ? 'Mail o contraseña incorrectos.' : 'No se pudo entrar: ' + error.message; return; }
       entrar(data.session);
-    };
-    document.getElementById('olv').onclick = async () => {
-      const email = document.getElementById('em').value.trim();
-      if (!email) { er.textContent = 'Escribí tu mail arriba y volvé a tocar «Olvidé mi contraseña».'; return; }
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      er.className = error ? 'err' : 'err ok';
-      er.textContent = error ? 'No se pudo enviar: ' + error.message : 'Te mandamos un mail para elegir una contraseña nueva.';
     };
   }
 
@@ -83,12 +75,11 @@
     location.reload();
   };
 
-  sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') pantalla('nueva'); });
 
   async function iniciar() {
-    const esRecupero = /type=(recovery|invite)/.test(location.hash);
+    // la contraseña solo la cambia el presidente: los links de recuperación no se usan
+    if (/type=(recovery|invite)/.test(location.hash)) { await sb.auth.signOut().catch(() => {}); history.replaceState(null, '', location.pathname); pantalla('login'); return; }
     const { data } = await sb.auth.getSession();
-    if (esRecupero) { pantalla('nueva'); return; }
     if (!data.session) { pantalla('login'); return; }
     // comprobar con el servidor que el usuario sigue existiendo (por si se borró o se cambió)
     const { error } = await sb.auth.getUser();
