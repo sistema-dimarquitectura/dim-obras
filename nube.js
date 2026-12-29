@@ -89,7 +89,11 @@
     const esRecupero = /type=(recovery|invite)/.test(location.hash);
     const { data } = await sb.auth.getSession();
     if (esRecupero) { pantalla('nueva'); return; }
-    if (data.session) entrar(data.session); else pantalla('login');
+    if (!data.session) { pantalla('login'); return; }
+    // comprobar con el servidor que el usuario sigue existiendo (por si se borró o se cambió)
+    const { error } = await sb.auth.getUser();
+    if (error) { await sb.auth.signOut().catch(() => {}); try { ['dim5', 'dim5_pend', 'dim_yo', 'dim_nombre'].forEach(k => localStorage.removeItem(k)); } catch (e) {} pantalla('login', 'Tu sesión ya no es válida. Entrá de nuevo.'); return; }
+    entrar(data.session);
   }
   if (document.body) iniciar(); else addEventListener('DOMContentLoaded', iniciar);
 
