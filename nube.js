@@ -48,7 +48,7 @@
       return;
     }
     el.innerHTML = `<form id="fl">${logo}<h1>DIM Obras</h1><p>Entrá con tu usuario del equipo.</p>
-      <label for="em">Mail</label><input id="em" type="email" autocomplete="username" required>
+      <label for="em">Usuario o mail</label><input id="em" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
       <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
       <button id="bt">Entrar</button>
       <div class="err" id="er">${msg || ''}</div><p style="margin:14px 0 0;font-size:13px">Si olvidaste tu contraseña, pedísela al presidente.</p></form>`;
@@ -56,9 +56,9 @@
     document.getElementById('fl').onsubmit = async ev => {
       ev.preventDefault(); const b = document.getElementById('bt'); b.disabled = true; er.textContent = '';
       const { data, error } = await sb.auth.signInWithPassword({
-        email: document.getElementById('em').value.trim(), password: document.getElementById('pw').value });
+        email: (v => v.includes('@') ? v : v + '@usuarios.dimarquitectura.com.ar')(document.getElementById('em').value.trim().toLowerCase()), password: document.getElementById('pw').value });
       b.disabled = false;
-      if (error) { er.textContent = /invalid/i.test(error.message) ? 'Mail o contraseña incorrectos.' : 'No se pudo entrar: ' + error.message; return; }
+      if (error) { er.textContent = /invalid/i.test(error.message) ? 'Usuario o contraseña incorrectos.' : 'No se pudo entrar: ' + error.message; return; }
       entrar(data.session);
     };
   }
