@@ -31,7 +31,7 @@ body.oscuro header img{filter:none}
 @page{size:A4;margin:10mm}
 #doc{display:none;grid-column:1/-1}body.viendo>*:not(#doc):not(script){display:none!important}body.viendo #doc{display:block;padding:12px}
 .hoja{background:#fff;color:#111;max-width:800px;margin:auto;padding:24px;overflow-x:auto}.hoja table{width:100%;border-collapse:collapse}.hoja td,.hoja th{border-bottom:1px solid #ccc;padding:5px;text-align:left;color:#111}
-@media print{.noprint{display:none!important}body.viendo #doc,.hoja{padding:0;max-width:none;overflow:visible}body{background:#fff!important}tr{break-inside:avoid}}
+@media print{.noprint{display:none!important}.hoja.recibo{min-height:0!important;height:272mm;overflow:hidden!important;break-inside:avoid}body.viendo #doc,.hoja{padding:0;max-width:none;overflow:visible}body{background:#fff!important}tr{break-inside:avoid}}
 body.bloqueada main,body.bloqueada nav{pointer-events:none;opacity:.5}
 @media(hover:hover){tr.fila:hover td{background:color-mix(in srgb,var(--a) 14%,transparent)}.card.trabajo:hover{outline:2px solid var(--a)}}
 .sutil{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0}
