@@ -226,8 +226,8 @@ const ICONOS={'Negociaciones':'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6 
 const icono=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:9px"><path d="'+ICONOS[n]+'"/></svg>';
 function draw(){vestir();if(!puede(page))page='Inicio';const N=['Inicio','Negociaciones','Clientes','Proyectos','Tareas','Visitas y Agenda','Proveedores','Contratistas','Compras y Pedidos','Documentos','Finanzas','Equipo','Papelera','Configuración'].filter(puede);
 $('#who').innerHTML=S.equipo.map(e=>'<option value="'+e.id+'"'+(e.id==me?' selected':'')+'>'+esc(e.nombre)+'</option>').join('');
-$('#nav').innerHTML=N.map(n=>'<button class="'+(n==page?'on':'')+'" onclick="page=\''+n+'\';pid=null;cid=null;nid=null;busca=\'\';draw()">'+icono(n)+''+n+'</button>').join('');
-let h='<h2>'+page+'</h2>';if(page=='Inicio')h=banner(look().portada)+h;
+$('#nav').innerHTML=N.map(n=>'<button class="'+(n==page?'on':'')+'" onclick="page=\''+n+'\';pid=null;cid=null;nid=null;busca=\'\';draw()">'+icono(n)+''+titPag(n)+'</button>').join('');
+let h='<h2>'+titPag(page)+'</h2>';if(page=='Inicio')h=banner(look().portada)+h;
 if(page=='Inicio'){const obras=S.proyectos.filter(p=>enObra(p)&&!terminada(p)),proys=S.proyectos.filter(p=>!enObra(p)&&!(p.tipo=='Solo proyecto'&&p.terminado=='Sí'));h=saludoHTML()+h+'<div class="card" style="text-align:center;padding:8px 14px!important"><div id="reloj" style="font-size:clamp(26px,6vw,36px);font-variant-numeric:tabular-nums;line-height:1.1"></div><div id="fecha" style="font-size:14px"></div></div>'+alertaDelegadas()+alertaContratos()+alertaBanco()+proxReuniones()+tareasInicio()+trabajosInicio('Proyectos en marcha',proys,false)+trabajosInicio('Obras en marcha',obras,true)+'<div class="card" style="text-align:center"><small>Obras terminadas</small><div class="big">'+S.proyectos.filter(terminada).length+'</div></div>'}
 else if(page=='Proyectos'){const p=S.proyectos.find(x=>x.id==pid);h=p?ficha(p):h+listaProyectos()}
 else if(page=='Clientes'){const c=S.clientes.find(x=>x.id==cid);h=c?fichaCliente(c):h+listaClientes()}
@@ -896,6 +896,7 @@ function descSaldo(id){const p=S.proyectos.find(x=>x.id==id);if(!p||!priv())retu
 $('#d').innerHTML='<form id="fds"><h3>Descuento sobre el saldo</h3><p><small>Se aplica sobre el saldo pendiente de hoy y sale en el resumen de cuentas para el cliente. Para quitarlo, poné 0.</small></p><p>Saldo pendiente sin descuento: <b>'+$$(base)+'</b></p><label>Descuento (%)<br><input name="pct" type="number" min="0" max="100" step="0.01" value="'+(d.pct||'')+'" style="width:120px"></label><p id="dsv"></p><div class="row"><button class="p">Guardar</button><button type="button" onclick="$(\'#d\').close()">Cancelar</button></div></form>';
 const inp=$('#fds [name=pct]'),ver=()=>{const v=+inp.value||0;$('#dsv').innerHTML=v>0?'Descuento: <b>− '+$$(Math.round(base*v/100))+'</b> · Saldo con descuento: <b>'+$$(base-Math.round(base*v/100))+'</b>':''};inp.oninput=ver;ver();
 $('#fds').onsubmit=e=>{e.preventDefault();const v=Math.min(100,Math.max(0,+inp.value||0));if(v>0)p.descS={pct:v,fecha:hoyISO(),importe:Math.round(base*v/100)};else delete p.descS;save();$('#d').close();draw()};$('#d').showModal()}
+const titPag=n=>n=='Proyectos'?'Proyectos y Obras':n;
 const LABE={puesto:'Puesto',usuario:'Usuario',codigo:'Código',nacimiento:'Nacimiento',vencimiento:'Vence contrato'};
 const DOM_USU='usuarios.dimarquitectura.com.ar';
 // arranque: siempre al final, con todo ya definido
